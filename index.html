@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>03.10</title>
+<title>gi</title>
 <meta name="theme-color" content="#fbfbfd">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -541,14 +541,14 @@ footer{padding:26px 22px 40px;font-size:12px;color:var(--ink-2);text-align:cente
 
   /* ---------- fotos (com espaço reservado se faltar) ---------- */
   $$('.moldura').forEach(function(m){
-    var img=new Image();img.alt='';img.src='fotos/'+m.dataset.foto;
+    var img=new Image();img.alt='';img.src=''+m.dataset.foto;
     img.onerror=function(){m.innerHTML='<div class="vazia"><b>'+m.dataset.emoji+'</b>fotos/'+m.dataset.foto+'</div>'};
     img.onclick=function(){$('#zoom img').src=img.src;$('#zoom').classList.add('on')};
     m.appendChild(img);
   });
   $$('img[data-f]').forEach(function(img){
-    img.src='fotos/'+img.dataset.f;
-    img.onerror=function(){var d=document.createElement('div');d.className='vazia';d.innerHTML='fotos/'+img.dataset.f;img.replaceWith(d)};
+    img.src=''+img.dataset.f;
+    img.onerror=function(){var d=document.createElement('div');d.className='vazia';d.innerHTML=''+img.dataset.f;img.replaceWith(d)};
     img.onclick=function(){$('#zoom img').src=img.src;$('#zoom').classList.add('on')};
   });
   $('#zoom').onclick=function(){this.classList.remove('on')};
